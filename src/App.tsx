@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { ArrowUp } from 'lucide-react'
 import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -55,6 +56,41 @@ function Loader() {
   )
 }
 
+/** Floating back-to-top button (appears after scrolling past the hero). */
+function BackToTop() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 700)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  const top = () => {
+    const lenis = (window as unknown as { __lenis?: Lenis }).__lenis
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (lenis && !reduced) lenis.scrollTo(0, { duration: 1.4 })
+    else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+  }
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          type="button"
+          className="back-top"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.3 }}
+          onClick={top}
+          aria-label="Back to top"
+        >
+          <ArrowUp size={20} aria-hidden="true" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  )
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true)
 
@@ -101,6 +137,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }
