@@ -32,9 +32,9 @@ Date: 2026-12-11 · Build: `npm run build` (tsc + Vite) ✅ · Preview: producti
 - Cognifyz/Bookstore mini cards use thematic stock photos (no live demo exists).
 - iPhone Safari / real-device pass recommended before announcing.
 
-## Deploy
-Local production build is ready in `dist/`. This machine has no `gh` login / Vercel CLI, so push/deploy must be run by the owner (one of):
-1. `git push origin main` — if the linked Vercel project (repo homepage `portfolio-website.vercel.app`) is connected, it auto-deploys.
-2. `npx vercel --prod` from the repo root, or drag `dist/` into Vercel dashboard.
-3. GitHub Pages: push `dist/` to `gh-pages` branch (`base: './'` already set).
+## Deploy (done 2026-12-11)
+- `main` pushed: commit `7baca27` (source). Remote verified via `git ls-remote`.
+- GitHub Pages fixed & live: built `dist/` published to `gh-pages` branch (commit `7086386`), Pages source switched `main /` → `gh-pages /` via API, rebuild triggered. **Live: https://rohanshinde8080.github.io/portfolio-website/** (verified in browser: hero/3D/sections render, only handled GitHub-403 resource error).
+  - ⚠️ Future deploys: rebuild (`npm run build`), copy `dist/` to `gh-pages` branch, push. Pushing source to `main` alone does NOT update Pages.
+- Vercel URL (`portfolio-website-rohan-shinde.vercel.app`) returns a login page to unauthenticated visitors = Deployment Protection/SSO is ON for that project. To make the Vercel URL public: Vercel Dashboard → project → Settings → Deployment Protection → turn off Vercel Authentication for Production (owner action, not settable from git). GitHub Pages above is public now.
 Rollback: previous amber v2 backup at `Temp/opencode/backup-v2-amber/`, plus git history before this commit.
