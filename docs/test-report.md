@@ -1,0 +1,40 @@
+# Phase 9 — Test Report & Deploy
+
+Date: 2026-12-11 · Build: `npm run build` (tsc + Vite) ✅ · Preview: production `dist/` on localhost
+
+## Functional tests (in-app Chromium, fresh tabs)
+| Test | Result |
+|---|---|
+| Loader → hero reveal (boundElem masks, rolling headline) | ✅ |
+| Full-screen menu open/close, Esc close, click "projects" → menu closes, lands at `#projects` (top=0) | ✅ |
+| Hero links (LinkedIn/GitHub/LeetCode), availability lines, arrows | ✅ |
+| About char-scrub reveal + GitHub stats line | ✅ Stats show snapshot fallback (13 repos · 6 followers) when API rate-limited (403) |
+| SKILLS split pin, marquee lines | ✅ |
+| Projects pin (desktop) with real screenshots (FinanceAI login, AYUNOVA dashboard, HR landing) | ✅ All images load |
+| Mini-project hover overlays (Shivrajya, Digit Recognition, Smart Calc screenshots) | ✅ |
+| Education pin + horizontal title + cards | ✅ |
+| Contact rows + form (mailto compose preserved) | ✅ |
+| Footer live clock | ✅ |
+| Console errors | Only resource error = GitHub API 403 (rate-limit, handled with fallback) |
+
+## Lighthouse (this tool does not run performance scoring)
+- Accessibility 91–98 across runs (heading-order fixed; small timing variance in audits)
+- Best Practices 100 · SEO 100 (after adding `public/robots.txt`)
+- Performance: Three.js is a separate lazy chunk (886 KB raw / 239 KB gzip, loaded only in hero view); main bundle 519 KB raw / 173 KB gzip — chunk-size warning expected for Three.js apps.
+
+## Responsive
+- Desktop 912px viewport: all sections verified by screenshot.
+- Mobile: Edge-headless 480×900 screenshot verified (menu stacking, 12vw hero type fits, links column). The 390px Edge capture is cropped by a headless min-window artifact; all mobile sizing is vw-based so ratios hold at 390px. Real-device check still recommended.
+
+## Known limitations / manual checks remaining
+- Contact form opens the visitor's mail app (mailto) — no backend key configured (by design D6).
+- Resume button links to LinkedIn until a `resume.pdf` is added to `public/`.
+- Cognifyz/Bookstore mini cards use thematic stock photos (no live demo exists).
+- iPhone Safari / real-device pass recommended before announcing.
+
+## Deploy
+Local production build is ready in `dist/`. This machine has no `gh` login / Vercel CLI, so push/deploy must be run by the owner (one of):
+1. `git push origin main` — if the linked Vercel project (repo homepage `portfolio-website.vercel.app`) is connected, it auto-deploys.
+2. `npx vercel --prod` from the repo root, or drag `dist/` into Vercel dashboard.
+3. GitHub Pages: push `dist/` to `gh-pages` branch (`base: './'` already set).
+Rollback: previous amber v2 backup at `Temp/opencode/backup-v2-amber/`, plus git history before this commit.
